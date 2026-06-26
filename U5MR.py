@@ -65,9 +65,13 @@ unsafe_allow_html=True
 
 # ---------------- LOAD MODEL ----------------
 
-model = pickle.load(
-    open("competing_risk_rsf.pkl","rb")
-)
+import os
+import pickle
+
+file_path = os.path.join(os.path.dirname(__file__), "competing_risk_rsf.pkl")
+
+with open(file_path, "rb") as f:
+    model = pickle.load(f)
 
 
 
